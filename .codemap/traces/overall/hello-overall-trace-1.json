@@ -1,0 +1,635 @@
+{
+  "version": 1,
+  "title": "GET /hello 全体処理 Trace",
+  "savedAt": "2026-11-21T02:40:55.792Z",
+  "state": {
+    "v": 1,
+    "title": "GET /hello 全体処理 Trace",
+    "rootAnchor": {
+      "file": "routes/web.php",
+      "line": 10
+    },
+    "cards": [
+      {
+        "id": "text:http-request",
+        "anchor": null,
+        "label": "HTTP Request",
+        "kind": "text",
+        "source": "manual",
+        "text": "GET /hello/{id}\n{id} はURL由来の動的な値です。固定値は仮定しません。",
+        "color": "#569CD6",
+        "fontSize": "medium",
+        "colorBackground": true,
+        "x": 40,
+        "y": 50,
+        "w": 420,
+        "h": 220
+      },
+      {
+        "id": "card:routes/web.php#10#hello-route",
+        "anchor": {
+          "file": "routes/web.php",
+          "line": 10
+        },
+        "label": "Route::get('/hello/{id}')",
+        "kind": "root",
+        "source": "external-ai",
+        "summary": "現在有効なRoute。/hello単体のRouteはコメントアウトされています。",
+        "x": 490,
+        "y": 50,
+        "w": 500,
+        "h": 340,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 10
+      },
+      {
+        "id": "card:app/Http/Controllers/HelloController.php#9#index",
+        "anchor": {
+          "file": "app/Http/Controllers/HelloController.php",
+          "line": 9,
+          "symbolName": "index"
+        },
+        "label": "HelloController@index",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "int $id を受け取り、setId()、say()、alldata()を順に呼び、viewへ値を渡します。",
+        "x": 1020,
+        "y": 50,
+        "w": 500,
+        "h": 340,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 9
+      },
+      {
+        "id": "card:app/Facades/MyServiceFacade.php#9#getFacadeAccessor",
+        "anchor": {
+          "file": "app/Facades/MyServiceFacade.php",
+          "line": 9,
+          "symbolName": "getFacadeAccessor"
+        },
+        "label": "MyServiceFacade",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "Facade基底クラス経由で静的呼び出しを実体へ転送。getFacadeAccessor() は 'myservice' を返します。",
+        "x": 1550,
+        "y": 50,
+        "w": 500,
+        "h": 340,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 9
+      },
+      {
+        "id": "text:laravel-container",
+        "anchor": null,
+        "label": "Laravel Container",
+        "kind": "text",
+        "source": "manual",
+        "text": "Facade accessor のキー 'myservice' を解決します。\nProviderがこのキーをPowerMyServiceにbindingしています。",
+        "color": "#C586C0",
+        "fontSize": "medium",
+        "colorBackground": true,
+        "x": 2080,
+        "y": 50,
+        "w": 500,
+        "h": 260
+      },
+      {
+        "id": "card:app/MyClasses/PowerMyService.php#11#__construct",
+        "anchor": {
+          "file": "app/MyClasses/PowerMyService.php",
+          "line": 11,
+          "symbolName": "__construct"
+        },
+        "label": "PowerMyService::__construct",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "Containerが実体を生成するときに呼ばれます。初期化でsetId(rand(...))を実行します。",
+        "x": 2610,
+        "y": 50,
+        "w": 500,
+        "h": 340,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 11
+      },
+      {
+        "id": "card:app/MyClasses/PowerMyService.php#5#PowerMyService",
+        "anchor": {
+          "file": "app/MyClasses/PowerMyService.php",
+          "line": 5,
+          "symbolName": "PowerMyService"
+        },
+        "label": "PowerMyService instance",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "Facade accessor 'myservice' が解決する具象クラス。MyServiceInterfaceをimplementsします。",
+        "x": 3140,
+        "y": 50,
+        "w": 500,
+        "h": 340,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 5
+      },
+      {
+        "id": "card:app/MyClasses/PowerMyService.php#16#setId",
+        "anchor": {
+          "file": "app/MyClasses/PowerMyService.php",
+          "line": 16,
+          "symbolName": "setId"
+        },
+        "label": "PowerMyService::setId($id)",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "Controllerの1回目のFacade呼び出し。条件を満たすIDならidとmsgを更新します。",
+        "x": 1020,
+        "y": 470,
+        "w": 500,
+        "h": 340,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 16
+      },
+      {
+        "id": "card:app/MyClasses/PowerMyService.php#25#say",
+        "anchor": {
+          "file": "app/MyClasses/PowerMyService.php",
+          "line": 25,
+          "symbolName": "say"
+        },
+        "label": "PowerMyService::say()",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "Controllerの2回目のFacade呼び出し。現在のmsgを返します。",
+        "x": 1550,
+        "y": 470,
+        "w": 500,
+        "h": 340,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 25
+      },
+      {
+        "id": "card:app/MyClasses/PowerMyService.php#40#alldata",
+        "anchor": {
+          "file": "app/MyClasses/PowerMyService.php",
+          "line": 40,
+          "symbolName": "alldata"
+        },
+        "label": "PowerMyService::alldata()",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "Controllerの3回目のFacade呼び出し。現在のdata配列を返します。",
+        "x": 2080,
+        "y": 470,
+        "w": 500,
+        "h": 340,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 40
+      },
+      {
+        "id": "card:app/Http/Controllers/HelloController.php#13#data",
+        "anchor": {
+          "file": "app/Http/Controllers/HelloController.php",
+          "line": 13,
+          "symbolName": "data"
+        },
+        "label": "Controller@index: response data",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "$data = ['msg' => say()の戻り値, 'data' => alldata()の戻り値] を組み立てます。",
+        "x": 2080,
+        "y": 850,
+        "w": 500,
+        "h": 340,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 13
+      },
+      {
+        "id": "text:http-response",
+        "anchor": null,
+        "label": "HTTP Response",
+        "kind": "text",
+        "source": "manual",
+        "text": "Controllerは view('hello.index', $data) を返します。\nLaravelがViewをHTTPレスポンスとして処理します。",
+        "color": "#4EC9B0",
+        "fontSize": "medium",
+        "colorBackground": true,
+        "x": 2610,
+        "y": 850,
+        "w": 500,
+        "h": 240
+      },
+      {
+        "id": "card:app/Providers/MyServiceProvider.php#9#register",
+        "anchor": {
+          "file": "app/Providers/MyServiceProvider.php",
+          "line": 9,
+          "symbolName": "register"
+        },
+        "label": "MyServiceProvider::register — request前の準備",
+        "kind": "manual",
+        "source": "external-ai",
+        "summary": "bootstrap/providers.php に登録。HTTPリクエスト処理とは別にContainerのbindingを準備します。",
+        "x": 2080,
+        "y": -350,
+        "w": 500,
+        "h": 360,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 9
+      },
+      {
+        "id": "card:app/MyClasses/MyServiceInterface.php#5#MyServiceInterface",
+        "anchor": {
+          "file": "app/MyClasses/MyServiceInterface.php",
+          "line": 5,
+          "symbolName": "MyServiceInterface"
+        },
+        "label": "MyServiceInterface contract",
+        "kind": "manual",
+        "source": "external-ai",
+        "summary": "setId(int)、say()、allData()、data(int) の契約。ControllerはInterfaceを直接注入せず、Facade accessor 'myservice' を使います。",
+        "x": 3140,
+        "y": -350,
+        "w": 500,
+        "h": 360,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 5
+      }
+    ],
+    "connections": [
+      {
+        "id": "edge-request-route",
+        "fromCardId": "text:http-request",
+        "toCardId": "card:routes/web.php#10#hello-route",
+        "kind": "manual",
+        "status": "confirmed"
+      },
+      {
+        "id": "edge-route-controller",
+        "fromCardId": "card:routes/web.php#10#hello-route",
+        "toCardId": "card:app/Http/Controllers/HelloController.php#9#index",
+        "kind": "callee",
+        "status": "confirmed",
+        "fromLine": 10,
+        "fromSymbolName": "Route",
+        "toLine": 9,
+        "toColumn": 21,
+        "toEndColumn": 26,
+        "toSymbolName": "index"
+      },
+      {
+        "id": "edge-controller-facade",
+        "fromCardId": "card:app/Http/Controllers/HelloController.php#9#index",
+        "toCardId": "card:app/Facades/MyServiceFacade.php#9#getFacadeAccessor",
+        "kind": "callee",
+        "status": "confirmed",
+        "fromLine": 11,
+        "fromColumn": 9,
+        "fromEndColumn": 24,
+        "fromSymbolName": "MyServiceFacade",
+        "toLine": 11,
+        "toColumn": 16,
+        "toEndColumn": 25,
+        "toSymbolName": "myservice"
+      },
+      {
+        "id": "edge-facade-container",
+        "fromCardId": "card:app/Facades/MyServiceFacade.php#9#getFacadeAccessor",
+        "toCardId": "text:laravel-container",
+        "kind": "manual",
+        "status": "confirmed",
+        "fromLine": 11,
+        "fromColumn": 17,
+        "fromEndColumn": 26,
+        "fromSymbolName": "myservice"
+      },
+      {
+        "id": "edge-container-constructor",
+        "fromCardId": "text:laravel-container",
+        "toCardId": "card:app/MyClasses/PowerMyService.php#11#__construct",
+        "kind": "manual",
+        "status": "confirmed",
+        "toLine": 11,
+        "toColumn": 21,
+        "toEndColumn": 32,
+        "toSymbolName": "__construct"
+      },
+      {
+        "id": "edge-constructor-instance",
+        "fromCardId": "card:app/MyClasses/PowerMyService.php#11#__construct",
+        "toCardId": "card:app/MyClasses/PowerMyService.php#5#PowerMyService",
+        "kind": "manual",
+        "status": "confirmed",
+        "fromLine": 13,
+        "fromColumn": 16,
+        "fromEndColumn": 21,
+        "fromSymbolName": "setId",
+        "toLine": 5,
+        "toColumn": 11,
+        "toEndColumn": 25,
+        "toSymbolName": "PowerMyService"
+      },
+      {
+        "id": "edge-controller-setid",
+        "fromCardId": "card:app/Http/Controllers/HelloController.php#9#index",
+        "toCardId": "card:app/MyClasses/PowerMyService.php#16#setId",
+        "kind": "callee",
+        "status": "confirmed",
+        "fromLine": 11,
+        "fromColumn": 9,
+        "fromEndColumn": 24,
+        "fromSymbolName": "MyServiceFacade",
+        "toLine": 16,
+        "toColumn": 21,
+        "toEndColumn": 26,
+        "toSymbolName": "setId"
+      },
+      {
+        "id": "edge-controller-say",
+        "fromCardId": "card:app/Http/Controllers/HelloController.php#9#index",
+        "toCardId": "card:app/MyClasses/PowerMyService.php#25#say",
+        "kind": "callee",
+        "status": "confirmed",
+        "fromLine": 14,
+        "fromColumn": 39,
+        "fromEndColumn": 42,
+        "fromSymbolName": "say",
+        "toLine": 25,
+        "toColumn": 21,
+        "toEndColumn": 24,
+        "toSymbolName": "say"
+      },
+      {
+        "id": "edge-controller-alldata",
+        "fromCardId": "card:app/Http/Controllers/HelloController.php#9#index",
+        "toCardId": "card:app/MyClasses/PowerMyService.php#40#alldata",
+        "kind": "callee",
+        "status": "confirmed",
+        "fromLine": 15,
+        "fromColumn": 40,
+        "fromEndColumn": 47,
+        "fromSymbolName": "alldata",
+        "toLine": 40,
+        "toColumn": 21,
+        "toEndColumn": 28,
+        "toSymbolName": "alldata"
+      },
+      {
+        "id": "edge-say-result",
+        "fromCardId": "card:app/MyClasses/PowerMyService.php#25#say",
+        "toCardId": "card:app/Http/Controllers/HelloController.php#13#data",
+        "kind": "manual",
+        "status": "confirmed",
+        "fromLine": 27,
+        "fromColumn": 23,
+        "fromEndColumn": 26,
+        "fromSymbolName": "msg",
+        "toLine": 14,
+        "toColumn": 14,
+        "toEndColumn": 17,
+        "toSymbolName": "msg"
+      },
+      {
+        "id": "edge-alldata-result",
+        "fromCardId": "card:app/MyClasses/PowerMyService.php#40#alldata",
+        "toCardId": "card:app/Http/Controllers/HelloController.php#13#data",
+        "kind": "manual",
+        "status": "confirmed",
+        "fromLine": 42,
+        "fromColumn": 23,
+        "fromEndColumn": 27,
+        "fromSymbolName": "data",
+        "toLine": 15,
+        "toColumn": 14,
+        "toEndColumn": 18,
+        "toSymbolName": "data"
+      },
+      {
+        "id": "edge-response",
+        "fromCardId": "card:app/Http/Controllers/HelloController.php#13#data",
+        "toCardId": "text:http-response",
+        "kind": "manual",
+        "status": "confirmed",
+        "fromLine": 18,
+        "fromColumn": 16,
+        "fromEndColumn": 20,
+        "fromSymbolName": "view"
+      },
+      {
+        "id": "edge-provider-container",
+        "fromCardId": "card:app/Providers/MyServiceProvider.php#9#register",
+        "toCardId": "text:laravel-container",
+        "kind": "manual",
+        "status": "important",
+        "fromLine": 11,
+        "fromColumn": 16,
+        "fromEndColumn": 25,
+        "fromSymbolName": "singleton"
+      },
+      {
+        "id": "edge-provider-interface",
+        "fromCardId": "card:app/Providers/MyServiceProvider.php#9#register",
+        "toCardId": "card:app/MyClasses/MyServiceInterface.php#5#MyServiceInterface",
+        "kind": "manual",
+        "status": "important",
+        "fromLine": 12,
+        "fromColumn": 16,
+        "fromEndColumn": 25,
+        "fromSymbolName": "singleton",
+        "toLine": 7,
+        "toColumn": 21,
+        "toEndColumn": 26,
+        "toSymbolName": "setId"
+      },
+      {
+        "id": "edge-interface-implementation",
+        "fromCardId": "card:app/MyClasses/MyServiceInterface.php#5#MyServiceInterface",
+        "toCardId": "card:app/MyClasses/PowerMyService.php#5#PowerMyService",
+        "kind": "manual",
+        "status": "important",
+        "fromLine": 7,
+        "fromColumn": 21,
+        "fromEndColumn": 26,
+        "fromSymbolName": "setId",
+        "toLine": 5,
+        "toColumn": 11,
+        "toEndColumn": 25,
+        "toSymbolName": "PowerMyService"
+      }
+    ],
+    "selection": null,
+    "history": [],
+    "pan": {
+      "x": 60,
+      "y": 300
+    },
+    "zoom": 0.6,
+    "ui": {
+      "cardsLocked": false,
+      "sidePanel": {
+        "x": 12,
+        "y": 12,
+        "collapsed": false,
+        "activeTab": "cards",
+        "noteFilter": "all"
+      }
+    },
+    "annotations": {
+      "cards": {
+        "text:http-request": {
+          "note": "ブラウザなどから届くリクエストです。URLは /hello/{id} で、{id} の値はリクエストごとに決まります。",
+          "fontSize": "small"
+        },
+        "card:routes/web.php#10#hello-route": {
+          "note": "GET /hello/{id} に一致したリクエストを HelloController@index へ渡す入口です。",
+          "fontSize": "small"
+        },
+        "card:app/Facades/MyServiceFacade.php#9#getFacadeAccessor": {
+          "note": "Controllerの静的呼び出しをサービス実体へ転送します。解決キーは getFacadeAccessor() が返す myservice です。",
+          "fontSize": "small"
+        },
+        "text:laravel-container": {
+          "note": "登録済みの binding を使い、myservice キーに対応するサービス実体を解決します。",
+          "fontSize": "small"
+        },
+        "card:app/Providers/MyServiceProvider.php#9#register": {
+          "note": "リクエスト前の準備として、Containerへサービスのbindingを登録します。",
+          "fontSize": "small"
+        },
+        "card:app/MyClasses/MyServiceInterface.php#5#MyServiceInterface": {
+          "note": "サービスが提供するメソッドの契約です。PowerMyServiceがこの契約を実装します。",
+          "fontSize": "small"
+        },
+        "card:app/MyClasses/PowerMyService.php#11#__construct": {
+          "note": "サービス実体の初回解決時に行う初期化です。ここでの初期 setId() はControllerからの呼び出しとは別です。",
+          "fontSize": "small"
+        },
+        "card:app/MyClasses/PowerMyService.php#16#setId": {
+          "note": "Controllerから受け取った id を設定します。例えば /hello/2 なら setId(2) が呼ばれます。",
+          "fontSize": "small"
+        },
+        "card:app/MyClasses/PowerMyService.php#25#say": {
+          "note": "サービスの現在の msg をControllerへ返します。具体的な文字列は id などに依存します。",
+          "fontSize": "small"
+        },
+        "card:app/MyClasses/PowerMyService.php#40#alldata": {
+          "note": "サービスが保持する data 配列をControllerへ返します。",
+          "fontSize": "small"
+        },
+        "text:http-response": {
+          "note": "Controllerが返したViewをLaravelがHTTP Responseとして処理します。",
+          "fontSize": "small"
+        },
+        "card:app/Http/Controllers/HelloController.php#13#data": {
+          "note": "say() と alldata() の戻り値を $data にまとめ、hello.index のViewへ渡す準備をします。",
+          "fontSize": "small"
+        },
+        "card:app/Http/Controllers/HelloController.php#9#index": {
+          "note": "ルートから受け取った id を使ってFacade経由でサービスを呼び、結果をViewへ渡します。",
+          "fontSize": "small"
+        },
+        "card:app/MyClasses/PowerMyService.php#5#PowerMyService": {
+          "note": "Containerが解決する具象サービスです。setId()、say()、alldata()を実行します。",
+          "fontSize": "small"
+        }
+      },
+      "lines": {},
+      "connections": {
+        "edge-request-route": {
+          "note": "GET /hello/{id} のURLをRouteに対応付ける",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-route-controller": {
+          "note": "HelloController@index を呼び出す",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-controller-facade": {
+          "note": "Facade経由でサービスを要求する",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-facade-container": {
+          "note": "ContainerがFacadeキー myservice を解決する",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-container-constructor": {
+          "note": "PowerMyService のインスタンスを取得する",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-constructor-instance": {
+          "note": "初回解決時に初期化してインスタンスを生成する",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-controller-setid": {
+          "note": "setId($id) を呼び出す（/hello/2 なら setId(2)）",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-controller-say": {
+          "note": "say() を呼び出し、文字列を受け取る",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-controller-alldata": {
+          "note": "alldata() を呼び出し、data配列を受け取る",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-say-result": {
+          "note": "say() の戻り値 msg をControllerが受け取る",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-alldata-result": {
+          "note": "alldata() の戻り値 data をControllerが受け取る",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-response": {
+          "note": "Controllerの戻り値からHTTP Responseを生成する",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "edge-provider-container": {
+          "note": "【リクエスト前の準備】myservice と PowerMyService をContainerに登録",
+          "fontSize": "small",
+          "status": "important"
+        },
+        "edge-provider-interface": {
+          "note": "【リクエスト前の準備】InterfaceとPowerMyServiceのbindingを登録",
+          "fontSize": "small",
+          "status": "important"
+        },
+        "edge-interface-implementation": {
+          "note": "PowerMyService が MyServiceInterface を実装する",
+          "fontSize": "small",
+          "status": "important"
+        }
+      }
+    }
+  }
+}

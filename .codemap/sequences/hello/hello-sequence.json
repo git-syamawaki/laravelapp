@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "id": "hello-request",
+  "title": "GET /hello/2 — Laravel HTTPリクエスト時系列",
+  "description": "GET /hello/2 が Route、Controller、Facade、Container、PowerMyService を通過し、最終的にViewを返すまでの流れ",
+  "views": [
+    {
+      "id": "view-sequence",
+      "type": "sequence",
+      "title": "GET /hello/2 — Laravel HTTPリクエスト時系列",
+      "summary": "引数と返り値の変化を追うLaravel学習用シーケンス",
+      "participants": [
+        {
+          "id": "browser",
+          "label": "Browser",
+          "kind": "gateway",
+          "fontSize": "medium"
+        },
+        {
+          "id": "router",
+          "label": "Laravel Router",
+          "kind": "gateway",
+          "fontSize": "medium"
+        },
+        {
+          "id": "controller",
+          "label": "HelloController",
+          "kind": "service",
+          "fontSize": "large"
+        },
+        {
+          "id": "facade",
+          "label": "MyServiceFacade",
+          "kind": "service",
+          "fontSize": "medium"
+        },
+        {
+          "id": "container",
+          "label": "Laravel Container",
+          "kind": "service",
+          "fontSize": "medium"
+        },
+        {
+          "id": "power-service",
+          "label": "PowerMyService",
+          "kind": "service",
+          "fontSize": "large"
+        },
+        {
+          "id": "view",
+          "label": "hello.index View",
+          "kind": "service",
+          "fontSize": "medium"
+        },
+        {
+          "id": "lane-8",
+          "label": "泳道 8",
+          "kind": "service"
+        },
+        {
+          "id": "lane-9",
+          "label": "泳道 9",
+          "kind": "service"
+        }
+      ],
+      "laneGroups": [],
+      "messages": [
+        {
+          "id": "msg-1",
+          "from": "browser",
+          "to": "router",
+          "label": "GET /hello/2",
+          "kind": "call",
+          "order": 1,
+          "note": "ブラウザからHTTP GETリクエストを送信"
+        },
+        {
+          "id": "msg-2",
+          "from": "router",
+          "to": "controller",
+          "label": "index(id=2)",
+          "kind": "call",
+          "order": 2,
+          "note": "GET /hello/{id} が HelloController@index にルーティングされ、id=2 が渡される",
+          "evidence": [
+            {
+              "kind": "symbol",
+              "path": "routes/web.php",
+              "symbol": "Route::get('/hello/{id}', [HelloController::class, 'index'])",
+              "hintLine": 10
+            }
+          ]
+        },
+        {
+          "id": "msg-3",
+          "from": "controller",
+          "to": "facade",
+          "label": "MyServiceFacade::setId(2)",
+          "kind": "call",
+          "order": 3,
+          "note": "ControllerからFacadeへid=2を渡す",
+          "evidence": [
+            {
+              "kind": "symbol",
+              "path": "app/Http/Controllers/HelloController.php",
+              "symbol": "index",
+              "hintLine": 11
+            }
+          ]
+        },
+        {
+          "id": "msg-4",
+          "from": "facade",
+          "to": "container",
+          "label": "resolve('myservice')",
+          "kind": "call",
+          "order": 4,
+          "note": "FacadeのアクセサmyserviceをLaravel Containerから解決する",
+          "evidence": [
+            {
+              "kind": "symbol",
+              "path": "app/Facades/MyServiceFacade.php",
+              "symbol": "getFacadeAccessor",
+              "hintLine": 9
+            }
+          ],
+          "fontSize": "medium",
+          "manuallyEdited": true
+        },
+        {
+          "id": "msg-5",
+          "from": "container",
+          "to": "power-service",
+          "label": "new PowerMyService()",
+          "kind": "call",
+          "order": 5,
+          "note": "Containerに登録されたPowerMyServiceを解決する"
+        },
+        {
+          "id": "msg-6",
+          "from": "power-service",
+          "to": "container",
+          "label": "PowerMyService instance",
+          "kind": "return",
+          "order": 6,
+          "note": "PowerMyServiceのインスタンスをContainerへ返す"
+        },
+        {
+          "id": "msg-7",
+          "from": "container",
+          "to": "facade",
+          "label": "return PowerMyService",
+          "kind": "return",
+          "order": 7,
+          "note": "Facadeが利用する実体としてPowerMyServiceを返す"
+        },
+        {
+          "id": "msg-8",
+          "from": "facade",
+          "to": "power-service",
+          "label": "setId(2)",
+          "kind": "call",
+          "order": 8,
+          "note": "Facade経由でPowerMyService::setId(2)を呼び出す",
+          "evidence": [
+            {
+              "kind": "symbol",
+              "path": "app/MyClasses/PowerMyService.php",
+              "symbol": "setId",
+              "hintLine": 16
+            }
+          ]
+        },
+        {
+          "id": "msg-9",
+          "from": "power-service",
+          "to": "facade",
+          "label": "return void",
+          "kind": "return",
+          "order": 9,
+          "note": "setIdはメッセージ状態を更新して返る"
+        },
+        {
+          "id": "msg-10",
+          "from": "controller",
+          "to": "facade",
+          "label": "MyServiceFacade::say()",
+          "kind": "call",
+          "order": 10,
+          "note": "Controllerが現在のメッセージを取得する",
+          "evidence": [
+            {
+              "kind": "symbol",
+              "path": "app/Http/Controllers/HelloController.php",
+              "symbol": "index",
+              "hintLine": 14
+            }
+          ]
+        },
+        {
+          "id": "msg-11",
+          "from": "facade",
+          "to": "power-service",
+          "label": "say()",
+          "kind": "call",
+          "order": 11,
+          "note": "Facadeから実体のsay()を呼び出す",
+          "evidence": [
+            {
+              "kind": "symbol",
+              "path": "app/MyClasses/PowerMyService.php",
+              "symbol": "say",
+              "hintLine": 25
+            }
+          ]
+        },
+        {
+          "id": "msg-12",
+          "from": "power-service",
+          "to": "facade",
+          "label": "return \"あなたが好きなのは、2番のバナナですね！\"",
+          "kind": "return",
+          "order": 12,
+          "note": "say()がsetId(2)によって更新されたメッセージを返す"
+        },
+        {
+          "id": "msg-13",
+          "from": "facade",
+          "to": "controller",
+          "label": "return message",
+          "kind": "return",
+          "order": 13,
+          "note": "Facade経由でControllerへ文字列を返す"
+        },
+        {
+          "id": "msg-14",
+          "from": "controller",
+          "to": "facade",
+          "label": "MyServiceFacade::alldata()",
+          "kind": "call",
+          "order": 14,
+          "note": "Controllerが全フルーツ一覧を取得する",
+          "evidence": [
+            {
+              "kind": "symbol",
+              "path": "app/Http/Controllers/HelloController.php",
+              "symbol": "index",
+              "hintLine": 15
+            }
+          ]
+        },
+        {
+          "id": "msg-15",
+          "from": "facade",
+          "to": "power-service",
+          "label": "alldata()",
+          "kind": "call",
+          "order": 15,
+          "note": "Facadeから実体のalldata()を呼び出す",
+          "evidence": [
+            {
+              "kind": "symbol",
+              "path": "app/MyClasses/PowerMyService.php",
+              "symbol": "alldata",
+              "hintLine": 39
+            }
+          ]
+        },
+        {
+          "id": "msg-16",
+          "from": "power-service",
+          "to": "facade",
+          "label": "return [\"いちご\",\"リンゴ\",\"バナナ\",\"みかん\",\"ぶどう\"]",
+          "kind": "return",
+          "order": 16,
+          "note": "alldata()がフルーツ配列を返す"
+        },
+        {
+          "id": "msg-17",
+          "from": "facade",
+          "to": "controller",
+          "label": "return fruit array",
+          "kind": "return",
+          "order": 17,
+          "note": "Facade経由でControllerへ配列を返す"
+        },
+        {
+          "id": "msg-18",
+          "from": "controller",
+          "to": "view",
+          "label": "view('hello.index', data)",
+          "kind": "call",
+          "order": 18,
+          "note": "msgとdataをViewへ渡してhello.indexを生成する",
+          "evidence": [
+            {
+              "kind": "symbol",
+              "path": "app/Http/Controllers/HelloController.php",
+              "symbol": "index",
+              "hintLine": 18
+            }
+          ]
+        },
+        {
+          "id": "msg-19",
+          "from": "view",
+          "to": "controller",
+          "label": "return rendered view",
+          "kind": "return",
+          "order": 19,
+          "note": "hello.indexの描画結果をController側へ返す"
+        },
+        {
+          "id": "msg-20",
+          "from": "controller",
+          "to": "router",
+          "label": "HTTP 200 response",
+          "kind": "return",
+          "order": 20,
+          "note": "Controllerから最終的なレスポンスへ戻る"
+        },
+        {
+          "id": "msg-21",
+          "from": "router",
+          "to": "browser",
+          "label": "HTTP 200 OK",
+          "kind": "return",
+          "order": 21,
+          "note": "ブラウザへhello.indexのHTMLを返す"
+        }
+      ]
+    }
+  ],
+  "anchors": [],
+  "manualOverrides": [
+    {
+      "targetId": "msg-4",
+      "op": "update",
+      "fields": {
+        "fontSize": "small"
+      },
+      "updatedBy": "user",
+      "updatedAt": "2026-11-15T12:28:10.241Z"
+    },
+    {
+      "targetId": "msg-4",
+      "op": "update",
+      "fields": {
+        "fontSize": "medium"
+      },
+      "updatedBy": "user",
+      "updatedAt": "2026-11-15T12:28:11.793Z"
+    }
+  ],
+  "metadata": {
+    "createdBy": "external-ai",
+    "expressionType": "sequence",
+    "updatedAt": "2026-11-15T12:28:11.793Z"
+  }
+}

@@ -4,5 +4,5 @@ use App\Providers\AppServiceProvider;
 
 return [
     AppServiceProvider::class,
-        App\Providers\MyServiceProvider::class,
+    App\Providers\MyServiceProvider::class
 ];

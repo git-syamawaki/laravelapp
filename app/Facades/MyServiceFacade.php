@@ -4,7 +4,7 @@ namespace App\Facades;
 
 use Illuminate\Support\Facades\Facade;
 
-class MyService extends Facade
+class MyServiceFacade extends Facade
 {
     protected static function getFacadeAccessor()
     {

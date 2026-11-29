@@ -5,16 +5,26 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 
+use App\Http\Middleware\HelloMiddleware;
+use App\Http\Middleware\MyMiddleware;
+
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
+        //ルーティングの設定
         web: __DIR__.'/../routes/web.php',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        //ミドルウェアの設定
+        $middleware->group('MyMW', [
+            HelloMiddleware::class,
+            MyMiddleware::class,
+        ]);
+
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        //例外の設定
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

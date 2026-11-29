@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "title": "Facadeの仕組み Trace 2 — MyServiceFacade → Container → PowerMyService",
+  "savedAt": "2026-11-19T15:30:00.000+09:00",
+  "state": {
+    "v": 1,
+    "title": "Facadeの仕組み Trace 2 — MyServiceFacade → Container → PowerMyService",
+    "rootAnchor": {
+      "file": "app/Facades/MyServiceFacade.php",
+      "line": 9,
+      "symbolName": "getFacadeAccessor"
+    },
+    "cards": [
+      {
+        "id": "card:app/Http/Controllers/HelloController.php#11#index",
+        "anchor": {
+          "file": "app/Http/Controllers/HelloController.php",
+          "line": 11,
+          "symbolName": "index"
+        },
+        "label": "HelloController@index",
+        "kind": "root",
+        "source": "external-ai",
+        "summary": "ControllerからMyServiceFacade::setId($id)を呼び出す。",
+        "x": 80,
+        "y": 180,
+        "w": 560,
+        "h": 330,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 11
+      },
+      {
+        "id": "card:app/Facades/MyServiceFacade.php#9#getFacadeAccessor",
+        "anchor": {
+          "file": "app/Facades/MyServiceFacade.php",
+          "line": 9,
+          "symbolName": "getFacadeAccessor"
+        },
+        "label": "MyServiceFacade",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "Facadeクラス。静的なMyServiceFacade::setId()を実体へ橋渡しする。",
+        "x": 760,
+        "y": 180,
+        "w": 560,
+        "h": 330,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 9
+      },
+      {
+        "id": "card:app/Providers/MyServiceProvider.php#9#register",
+        "anchor": {
+          "file": "app/Providers/MyServiceProvider.php",
+          "line": 9,
+          "symbolName": "register"
+        },
+        "label": "MyServiceProvider::register",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "Containerにmyserviceという名前とPowerMyServiceを登録する。",
+        "x": 1440,
+        "y": 180,
+        "w": 600,
+        "h": 330,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 9
+      },
+      {
+        "id": "card:app/MyClasses/PowerMyService.php#16#setId",
+        "anchor": {
+          "file": "app/MyClasses/PowerMyService.php",
+          "line": 16,
+          "symbolName": "setId"
+        },
+        "label": "PowerMyService",
+        "kind": "callee",
+        "source": "external-ai",
+        "summary": "Facadeから最終的に呼び出される実体。",
+        "x": 2160,
+        "y": 180,
+        "w": 600,
+        "h": 330,
+        "layoutLocked": false,
+        "scrollTop": 0,
+        "sourceRange": null,
+        "focusLine": 16
+      }
+    ],
+    "connections": [
+      {
+        "id": "conn-controller-facade",
+        "fromCardId": "card:app/Http/Controllers/HelloController.php#11#index",
+        "fromLine": 11,
+        "fromColumn": 1,
+        "fromSymbolName": "index",
+        "toCardId": "card:app/Facades/MyServiceFacade.php#9#getFacadeAccessor",
+        "toLine": 9,
+        "toColumn": 1,
+        "toSymbolName": "getFacadeAccessor",
+        "kind": "callee",
+        "status": "confirmed"
+      },
+      {
+        "id": "conn-facade-provider",
+        "fromCardId": "card:app/Facades/MyServiceFacade.php#9#getFacadeAccessor",
+        "fromLine": 9,
+        "fromColumn": 1,
+        "fromSymbolName": "getFacadeAccessor",
+        "toCardId": "card:app/Providers/MyServiceProvider.php#9#register",
+        "toLine": 9,
+        "toColumn": 1,
+        "toSymbolName": "register",
+        "kind": "manual",
+        "status": "important"
+      },
+      {
+        "id": "conn-provider-service",
+        "fromCardId": "card:app/Providers/MyServiceProvider.php#9#register",
+        "fromLine": 9,
+        "fromColumn": 1,
+        "fromSymbolName": "register",
+        "toCardId": "card:app/MyClasses/PowerMyService.php#16#setId",
+        "toLine": 16,
+        "toColumn": 1,
+        "toSymbolName": "setId",
+        "kind": "callee",
+        "status": "confirmed"
+      }
+    ],
+    "selection": null,
+    "history": [],
+    "pan": {
+      "x": 0,
+      "y": 0
+    },
+    "zoom": 0.75,
+    "ui": {
+      "cardsLocked": false,
+      "sidePanel": {
+        "x": 12,
+        "y": 12,
+        "collapsed": false,
+        "activeTab": "cards",
+        "noteFilter": "all"
+      }
+    },
+    "annotations": {
+      "cards": {
+        "card:app/Facades/MyServiceFacade.php#9#getFacadeAccessor": {
+          "note": "Facadeの静的メソッド呼び出しはFacade基底クラスの__callStatic()を経由し、Facade rootを取得してから実体のメソッドを呼び出す。",
+          "fontSize": "small"
+        },
+        "card:app/Providers/MyServiceProvider.php#9#register": {
+          "note": "ここでContainerにmyserviceというキーとPowerMyServiceの対応を登録する。",
+          "fontSize": "small"
+        },
+        "card:app/MyClasses/PowerMyService.php#16#setId": {
+          "note": "FacadeそのものがsetId()を実行するのではなく、Containerから取得されたPowerMyServiceが実際にsetId()を実行する。",
+          "fontSize": "small"
+        }
+      },
+      "lines": {},
+      "connections": {
+        "conn-controller-facade": {
+          "note": "Facade呼び出し",
+          "fontSize": "small",
+          "status": "confirmed"
+        },
+        "conn-facade-provider": {
+          "note": "\"myservice\"を取得",
+          "fontSize": "small",
+          "status": "important"
+        },
+        "conn-provider-service": {
+          "note": "実体を解決",
+          "fontSize": "small",
+          "status": "confirmed"
+        }
+      }
+    }
+  }
+}

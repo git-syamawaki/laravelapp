@@ -2,19 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Facades\MyService;
-
+use App\Facades\MyServiceFacade;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 class HelloController extends Controller
 {
-    public function index(int $id = -1)
+    public function index()
     {
-        MyService::setId($id);
-
+        $result = DB::table('people')->get();
         $data = [
-            'msg' => MyService::say(),
-            'data' => MyService::alldata(),
+            'msg' => 'Database access.',
+            'data' => $result,
         ];
-
         return view('hello.index', $data);
     }
 }
