@@ -12,12 +12,12 @@ class PeopleController extends Controller
         if($id >= 0)
         {
             $msg = 'get name like "' . $id . '".';
-            $result = [People::find($id)];
+            $result = [Person::find($id)];
         }
         else
         {
             $msg = 'get people records.';
-            $result = [People::all();
+            $result = Person::all();
         }
         $data = [
             'msg' => $msg,
@@ -25,5 +25,5 @@ class PeopleController extends Controller
         ];
         return view('people.index', $data);
     }
-    
+
 }
