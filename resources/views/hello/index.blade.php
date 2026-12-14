@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>Index</title>
+    <link href="/css/app.css" rel="stylesheet">
 </head>
 <body>
     <h1>Hello/Index</h1>
@@ -14,5 +15,6 @@
             </li>
         @endforeach
     </ol>
+    {!! $data->links() !!}
 </body>
 </html>

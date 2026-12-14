@@ -13,9 +13,12 @@ use bootstrap\app;
 
 //Route::get('/hello/{id}', [HelloController::class, 'index'])->middleware('MyMW');
 
+Route::get('/hello/{id}', [HelloController::class, 'index']);
+
 Route::get('/people', [PeopleController::class, 'index']);
 
 Route::post('/people', [PeopleController::class, 'store']);
+
 Route::get('/people/create', function () {
     return view('people.create');
 });
