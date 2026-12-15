@@ -3,18 +3,23 @@
 <head>
     <meta charset="utf-8">
     <title>Index</title>
-    <link href="/css/app.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        nav[role="navigation"] .justify-content-sm-between {
+            justify-content: flex-start !important;
+        }
+    </style>
 </head>
 <body>
     <h1>Hello/Index</h1>
     <p>{!! $msg !!}</p>
-    <ol>
+    <ul>
         @foreach ($data as $item)
-            <li>
-                {{$item->name}} [{{$item->mail}},{{$item->age}}]
-            </li>
+            <ul>
+                {{$item->id}}:{{$item->name}} [{{$item->mail}},{{$item->age}}]
+            </ul>
         @endforeach
-    </ol>
+    </ul>
     {!! $data->links() !!}
 </body>
 </html>
